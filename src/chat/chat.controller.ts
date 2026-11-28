@@ -417,4 +417,21 @@ export class ChatController {
         return this.chatClient.send('wallpaper.global.list', { context });
     }
 
+    @Get('rooms/:roomId/media')
+    @UseGuards(new JwtAuthGuard(['user']))
+    async getRoomMediaList(
+        @Param('roomId') roomId: string,
+        @HttpContext() context: any,
+        @Query('type') type?: string,
+        @Query('page') page: number = 1,
+        @Query('limit') limit: number = 20
+    ) {
+        return this.chatClient.send('room.media.list', {
+            roomId,
+            type,
+            page: Number(page) || 1,
+            limit: Number(limit) || 20,
+            context
+        })
+    }
 }
